@@ -430,13 +430,15 @@
     showApp();
     if (rememberEmailWarning) toast("Signed in, but this browser could not remember your email.");
   });
-  $("#logout-button").addEventListener("click", () => {
+  function signOut() {
     try { sessionStorage.removeItem(USER_KEY); }
     catch (error) { console.error("Could not clear the current session.", error); }
     user = null;
     $("#login-password").value = "";
     showApp();
-  });
+  }
+  $("#logout-button").addEventListener("click", signOut);
+  $("#topbar-logout-button").addEventListener("click", signOut);
   $("#main-nav").addEventListener("click", (event) => {
     const button = event.target.closest("[data-page]");
     if (!button) return;
