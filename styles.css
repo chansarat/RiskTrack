@@ -22,7 +22,7 @@ button { cursor: pointer; }
 .login-view { min-height: 100vh; display: grid; grid-template-columns: minmax(480px, 46%) 1fr; background: #fff; }
 .login-card { width: min(528px, calc(100% - 112px)); margin: auto; padding: 40px 0; }
 .brand { display: inline-flex; gap: 10px; align-items: center; color: var(--ink); text-decoration: none; font: 800 20px Manrope, sans-serif; letter-spacing: -.8px; }
-.brand-mark { width: 36px; height: 36px; display: grid; place-items: center; color: white; background: linear-gradient(145deg,#45c69e,#25B58A); border-radius: 10px 10px 10px 3px; box-shadow: 0 5px 13px #25B58A38; font-size: 20px; }
+.brand-mark { width: 36px; height: 36px; display: grid; place-items: center; color: white; background: #25B58A; border-radius: 10px 10px 10px 3px; box-shadow: 0 5px 13px #25B58A38; font-size: 20px; }
 .brand-period { color: #25B58A; }
 .brand-login { margin-bottom: clamp(35px, 7vh, 64px); font-size: 21px; }
 .eyebrow { display: flex; align-items: center; gap: 14px; margin: 0 0 13px; color: #25B58A; font-size: 11px; letter-spacing: 1.7px; font-weight: 700; }
@@ -63,7 +63,7 @@ input::placeholder, textarea::placeholder { color: #aab3c0; }
 .role-field { margin-top: 1px; }
 .role-field select { color: #36445f; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23546683' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 15px center; }
 .button { display: inline-flex; min-height: 39px; justify-content: center; align-items: center; gap: 10px; padding: 0 15px; border: 1px solid transparent; border-radius: 7px; font-size: 12px; font-weight: 700; transition: .15s ease; }
-.button-primary { color: white; background: linear-gradient(105deg,#43c39a,#25B58A); box-shadow: 0 6px 15px rgba(37, 181, 138, .22); }
+.button-primary { color: white; background: #25B58A; box-shadow: 0 6px 15px rgba(37, 181, 138, .22); }
 .button-primary:hover { background: linear-gradient(105deg,#31b88d,#1d9e77); transform: translateY(-1px); }
 .button-secondary { color: #526179; background: white; border-color: #e2e7ef; }
 .button-secondary:hover { background: #f8f9fc; }
@@ -111,9 +111,9 @@ input::placeholder, textarea::placeholder { color: #aab3c0; }
 .main-nav { display: grid; gap: 5px; }
 .nav-item { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 41px; padding: 0 12px; border: 0; border-radius: 7px; color: #748095; background: transparent; text-align: left; font-size: 12px; font-weight: 600; }
 .nav-item:hover { color: var(--accent); background: #f1faf6; }
-.nav-item.active { color: #168563; background: #eaf8f3; }
+.nav-item.active { color: #25B58A; background: #eaf8f3; }
 .nav-icon { width: 17px; color: #8c97aa; font-size: 17px; text-align: center; }
-.nav-item.active .nav-icon { color: #168563; }
+.nav-item.active .nav-icon { color: #25B58A; }
 .sidebar-bottom { margin-top: auto; }
 .help-card { position: relative; padding: 15px 13px; margin: 0 2px 15px; border: 1px solid #edf0f7; border-radius: 9px; background: linear-gradient(145deg,#fafbff,#f4f6fd); }
 .help-spark { display: block; margin-bottom: 9px; color: #25B58A; font-size: 17px; }
