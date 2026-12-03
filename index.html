@@ -19,13 +19,24 @@
           <span class="brand-mark">R</span>
           <span>risktrack<span class="brand-period">.</span></span>
         </a>
-        <p class="eyebrow">IT AUDIT WORKSPACE</p>
+        <p class="eyebrow"><span>IT AUDIT WORKSPACE</span></p>
         <h1>Welcome back</h1>
-        <p class="muted login-intro">Sign in to manage risks, findings, and corrective actions.</p>
+        <p class="muted login-intro">Your audit workspace is ready when you are.</p>
         <form id="login-form" class="form-stack">
-          <label>Email address<input name="email" type="email" placeholder="you@company.com" autocomplete="username" required></label>
-          <label>Password<input name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required></label>
-          <label>Sign in as
+          <label class="login-field">
+            <span class="login-label"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14v9H3z"></path><path d="m3.5 6 6.5 5 6.5-5"></path></svg>Email address</span>
+            <input id="login-email" name="email" type="email" placeholder="you@company.com" autocomplete="username" required>
+          </label>
+          <label class="login-field">
+            <span class="login-label"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8.5" width="12" height="9" rx="2"></rect><path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5"></path></svg>Password</span>
+            <span class="password-control"><input id="login-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" minlength="4" required><button id="toggle-password" class="password-toggle" type="button" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 10s2.7-5 7.5-5 7.5 5 7.5 5-2.7 5-7.5 5-7.5-5-7.5-5Z"></path><circle cx="10" cy="10" r="2.2"></circle><path class="eye-slash" d="m4 16 12-12"></path></svg></button></span>
+          </label>
+          <div class="login-options">
+            <label class="remember-option"><input id="remember-email" name="rememberEmail" type="checkbox"><span class="custom-check" aria-hidden="true"></span><span>Remember my email</span></label>
+            <button id="forgot-password" class="forgot-link" type="button">Forgot password?</button>
+          </div>
+          <label class="login-field role-field">
+            <span class="login-label"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6" r="3"></circle><path d="M3.5 16c.4-3 2.7-4.5 6.5-4.5s6.1 1.5 6.5 4.5z"></path></svg>Sign in as</span>
             <select name="role">
               <option value="auditor">Auditor</option>
               <option value="manager">Audit manager</option>
@@ -33,16 +44,20 @@
             </select>
           </label>
           <p id="login-error" class="form-error" role="alert"></p>
-          <button class="button button-primary button-wide" type="submit">Sign in <span aria-hidden="true">→</span></button>
+          <button class="button button-primary button-wide" type="submit"><span>Sign in</span><span class="button-arrow" aria-hidden="true">→</span></button>
         </form>
-        <p class="demo-hint"><strong>Demo workspace</strong><br>Enter any valid email and a password of at least 4 characters.</p>
-        <p class="security-note">Prototype sign-in only. Use a secure identity provider for real deployments.</p>
+        <div class="login-divider"><span></span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13 3.4v4.1c0 3.2-2 5.6-5 7-3-1.4-5-3.8-5-7V3.4z"></path><path d="m5.7 7.7 1.5 1.5 3.2-3.3"></path></svg>Secure access</span><span></span></div>
+        <p class="demo-hint"><strong>Demo workspace</strong><span>Use any valid email and a password with at least 4 characters.</span></p>
+        <p class="security-note">Demo sign-in only · No real account or password is required</p>
       </section>
-      <div class="login-art" aria-hidden="true">
-        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-        <div class="art-copy"><span>SEE THE RISK.</span><span>STRENGTHEN THE CONTROL.</span><p>A clearer view of your IT audit lifecycle.</p></div>
-        <div class="art-float float-one"><span class="float-dot"></span> Risk posture <strong>In focus</strong></div>
-        <div class="art-float float-two"><span class="float-icon">✓</span> Actions tracked <strong>End to end</strong></div>
+      <div class="login-art">
+        <div class="art-orbit orbit-one" aria-hidden="true"></div><div class="art-orbit orbit-two" aria-hidden="true"></div>
+        <div class="art-glow art-glow-top" aria-hidden="true"></div><div class="art-glow art-glow-bottom" aria-hidden="true"></div>
+        <div class="art-content">
+          <div class="art-copy"><span>SEE THE RISK.</span><span>STRENGTHEN THE CONTROL.</span><i></i><p>A clearer view of your IT audit lifecycle.</p></div>
+          <div class="shield-illustration" aria-hidden="true"><svg viewBox="0 0 220 250"><path class="shield-outline" d="M110 12 199 48v66c0 61-35 101-89 126-54-25-89-65-89-126V48z"></path><path class="shield-check" d="m65 127 30 29 62-68"></path></svg></div>
+        </div>
+        <div class="art-footer"><span class="art-footer-dot"></span> A better way to stay ahead of risk <span class="art-footer-line"></span> RISKTRACK</div>
       </div>
     </main>
 

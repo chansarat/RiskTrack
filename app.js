@@ -3,6 +3,7 @@
 
   const STORAGE_KEY = "risktrack-workspace-v1";
   const USER_KEY = "risktrack-user-v1";
+  const REMEMBER_EMAIL_KEY = "risktrack-remembered-email-v1";
   const roles = { auditor: "Auditor", manager: "Audit manager", auditee: "Auditee" };
   const severityLevels = [
     { name: "Low", min: 1, max: 4, className: "low" },
@@ -76,6 +77,13 @@
   function loadUser() {
     try { return JSON.parse(sessionStorage.getItem(USER_KEY)); }
     catch (error) { console.warn("RiskTrack session could not be read.", error); return null; }
+  }
+  function loadRememberedEmail() {
+    try { return localStorage.getItem(REMEMBER_EMAIL_KEY) || ""; }
+    catch (error) {
+      console.warn("RiskTrack remembered email could not be read.", error);
+      return "";
+    }
   }
   function save() {
     try {
@@ -376,6 +384,23 @@
     save(); toast("Finding closure approved.");
   }
 
+  const rememberedEmail = loadRememberedEmail();
+  $("#login-email").value = rememberedEmail;
+  $("#remember-email").checked = Boolean(rememberedEmail);
+  $("#toggle-password").addEventListener("click", (event) => {
+    const button = event.currentTarget;
+    const passwordField = $("#login-password");
+    const reveal = passwordField.type === "password";
+    passwordField.type = reveal ? "text" : "password";
+    button.setAttribute("aria-pressed", String(reveal));
+    button.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
+  });
+  $("#forgot-password").addEventListener("click", () => {
+    toast("This demo has no password accounts. Enter any valid email and a password of 4+ characters.");
+  });
+  $("#login-form").addEventListener("input", () => {
+    $("#login-error").textContent = "";
+  });
   $("#login-form").addEventListener("submit", (event) => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -384,6 +409,14 @@
     if (!email.includes("@") || password.length < 4) {
       $("#login-error").textContent = "Enter a valid email address and a password with at least 4 characters.";
       return;
+    }
+    let rememberEmailWarning = false;
+    try {
+      if ($("#remember-email").checked) localStorage.setItem(REMEMBER_EMAIL_KEY, email);
+      else localStorage.removeItem(REMEMBER_EMAIL_KEY);
+    } catch (error) {
+      console.warn("RiskTrack could not update the remembered email preference.", error);
+      rememberEmailWarning = $("#remember-email").checked;
     }
     const name = email.split("@")[0].split(/[._-]/).filter(Boolean).map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ") || "Workspace user";
     user = { name, initials: name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase(), role: String(form.get("role")) };
@@ -395,11 +428,14 @@
       return;
     }
     showApp();
+    if (rememberEmailWarning) toast("Signed in, but this browser could not remember your email.");
   });
   $("#logout-button").addEventListener("click", () => {
     try { sessionStorage.removeItem(USER_KEY); }
     catch (error) { console.error("Could not clear the current session.", error); }
-    user = null; showApp();
+    user = null;
+    $("#login-password").value = "";
+    showApp();
   });
   $("#main-nav").addEventListener("click", (event) => {
     const button = event.target.closest("[data-page]");
